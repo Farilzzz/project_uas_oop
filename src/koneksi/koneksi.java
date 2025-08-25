@@ -1,43 +1,39 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package koneksi;
 
-import java.beans.Statement;
+
 import java.sql.*;
 
-/**
- *
- * @author ASUS
- */
 public class koneksi {
 
-    Connection con;
-    Statement stm;
+    private Connection connect;
+    private final String driverName = "com.mysql.jdbc.Driver";
+    private final String jdbc = "jdbc:mysql://";
+    private final String host = "localhost:";
+    private final String port = "3306/";
+    private final String database = "project_uas";
+    private final String url = jdbc + host + port  + database;
+    private final String username = "root";
+    private final String password = "";
 
-    public static Connection getConnection() {
-        Connection conn = null;
-        String url = "jdbc:mysql://localhost/project_uas";
-        String user = "root";
-        String password = "";
+    public Connection getKoneksi() throws SQLException {
+        connect = null;
         try {
-            conn = DriverManager.getConnection(url, user, password);
-
-        } catch (SQLException e) {
-            System.out.println(e);
+            Class.forName(driverName);
+            System.out.println("Class Driver Ditemukan");
+            connect = DriverManager.getConnection(url, username, password);
+            System.out.println("Koneksi Database Sukses");
+        } catch (SQLException se) {
+            System.out.println("Koneksi Database Gagal: " + se);
+            System.exit(0);
+        } catch (ClassNotFoundException cnfe) {
+            System.out.println("Class Driver Tidak Ditemukan, Terjadi Kesalahan Pada " + cnfe);
+            System.exit(0);
         }
-        return conn;
+        return connect;
     }
 
-    public static void main(String[] args) {
-        try {
-            Connection c = koneksi.getConnection();
-            System.out.println(String.format("Connection to database %s" + " succesfully.", c.getCatalog()));
-
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
+    public static void main(String[] args) throws SQLException {
+        koneksi k = new koneksi();
+        k.getKoneksi();
     }
 }
